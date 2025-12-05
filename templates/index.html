@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>وضعیت آب و هوا</title>
+</head>
+<body>
+    <h1>جستجوی آب و هوا</h1>
+    <form method="post">
+        <input type="text" name="city" placeholder="نام شهر را وارد کنید" required>
+        <button type="submit">OK</button>
+    </form>
+
+    {% if weather and weather != 'خطا در دریافت اطلاعات' %}
+        <h2>آب و هوای {{ weather.city }}</h2>
+        <p>دما: {{ weather.temperature }} درجه سانتی‌گراد</p>
+        <p>تاریخ: {{ weather.date_fetched }}</p>
+        <img src="http://openweathermap.org/img/wn/{{ weather.weather_icon }}@2x.png">
+    {% elif weather == 'خطا در دریافت اطلاعات' %}
+        <p style="color:red;">نام شهر معتبر نیست یا خطا در اتصال</p>
+    {% endif %}
+</body>
+</html>
